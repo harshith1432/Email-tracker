@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator - AI Email Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">MailGen AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/generator">Generator</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+            </div>
+        </nav>
+
+        <div class="glass-card animate-fade" style="margin-top: 2rem;">
+            <h2>Create Your Email</h2>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">Fill in the details below to generate a professional tracked email.</p>
+            
+            <form id="generator-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Recipient Name</label>
+                        <input type="text" id="recipient_name" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Email</label>
+                        <input type="email" id="recipient_email" placeholder="e.g. john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tone</label>
+                    <select id="tone">
+                        <option value="formal">Formal / Professional</option>
+                        <option value="friendly">Friendly / Casual</option>
+                        <option value="business">Business / Direct</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Purpose of Email</label>
+                    <input type="text" id="purpose" placeholder="e.g. Following up on the proposal" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Key Points (Optional)</label>
+                    <textarea id="key_points" rows="4" placeholder="Mention the deadline, attach the file, etc."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="generate-btn" style="width: 100%;">Generate Email</button>
+            </form>
+        </div>
+
+        <div id="email-result" class="animate-fade">
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Generated Email</h3>
+                    <button class="btn btn-primary" onclick="copyEmail()">Copy Email Body</button>
+                </div>
+                <div class="form-group">
+                    <label>Subject Line</label>
+                    <input type="text" id="res-subject" readonly style="background: rgba(255,255,255,0.1);">
+                </div>
+                <div class="email-preview" id="res-body"></div>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem;">
+                    * Tracking pixel is automatically included in the body.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

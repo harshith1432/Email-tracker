@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Email Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">MailGen AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/generator">Generator</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+            </div>
+        </nav>
+
+        <div class="hero animate-fade" style="padding: 2rem 0; text-align: left;">
+            <h1>Analytics Dashboard</h1>
+            <p>Monitor your email performance and tracking data.</p>
+        </div>
+
+        <div class="glass-card animate-fade">
+            <h3>Email Open Timeline</h3>
+            <div class="chart-container">
+                <canvas id="opensChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card animate-fade" style="margin-top: 2rem; overflow-x: auto;">
+            <h3>Recent Emails</h3>
+            <table id="emails-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Recipient</th>
+                        <th>Total Opens</th>
+                        <th>First Open</th>
+                        <th>Last Open</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="emails-body">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Email Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="glass-card modal-content animate-fade">
+            <div class="modal-header">
+                <h3 id="modal-subject">Email Details</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <h4>Email Content</h4>
+                    <div id="modal-body-text" class="content-preview"></div>
+                </div>
+                <div class="detail-section">
+                    <h4>Open History</h4>
+                    <ul id="modal-history-list">
+                        <!-- History items will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+            // Automatically update dashboard every 5 seconds
+            setInterval(loadDashboardData, 5000);
+        });
+    </script>
+</body>
+</html>

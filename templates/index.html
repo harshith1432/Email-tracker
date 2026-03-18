@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Tracker | Professional Email Generation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">MailGen AI</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                {% if current_user.is_authenticated %}
+                    <a href="/generator">Generator</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout ({{ current_user.name }})</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/signup" class="btn btn-primary" style="padding: 0.5rem 1rem;">Get Started</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <section class="hero animate-fade">
+            <h1>Generate & Track <br>Professional Emails</h1>
+            <p>Draft high-converting emails in seconds using AI and know exactly when they are opened by your recipients.</p>
+            <div class="hero-btns">
+                <a href="/generator" class="btn btn-primary">Start Generating</a>
+            </div>
+        </section>
+
+        <section class="features animate-fade" style="margin-top: 4rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="glass-card">
+                    <h3>AI Generation</h3>
+                    <p style="color: var(--text-dim); margin-top: 1rem;">Powered by Mistral-7B, generate formal, friendly, or business emails instantly.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Real-time Tracking</h3>
+                    <p style="color: var(--text-dim); margin-top: 1rem;">Invisible tracking pixels let you know the moment your email is opened.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Deep Analytics</h3>
+                    <p style="color: var(--text-dim); margin-top: 1rem;">Visualize open counts, timelines, and recipient behavior in your dashboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="margin-top: 6rem; text-align: center; color: var(--text-dim); padding-bottom: 2rem;">
+            &copy; 2026 MailGen AI. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>

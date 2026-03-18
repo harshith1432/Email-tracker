@@ -1,0 +1,7 @@
+{
+    "recipient_name": "Audit Test",
+    "recipient_email": "audit@example.com",
+    "purpose": "Monthly Audit",
+    "tone": "Professional",
+    "key_points": "System check complete."
+}
